@@ -103,14 +103,6 @@ class Data:
         else:
             abort(400, "Invalid JSON object")
 
-    def contributors(self):
-        return {
-            (entry['name'], entry.get('email'))
-            for entry in self.data
-            if 'name' in entry and 'status' in entry
-            if entry["status"] in ["saved", "archived"]
-        }
-
     def set_status(self, i, status):
         for obj in self.data:
             if obj["id"] == i:
