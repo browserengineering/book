@@ -2181,7 +2181,6 @@ represent what used to be implicit in `old_style` being empty):
 def style(node, rules, frame):
     if not node.style:
         first_time = True
-        init_style(node)
     else:
         first_time = False
     if needs_style:
