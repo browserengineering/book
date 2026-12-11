@@ -2175,7 +2175,7 @@ def style(node, rules, frame):
 
 To match the existing code, I'll make `old_style` and `new_style` just
 map properties to value (and introduce a new `first_time` variable to
-represent what used to be encoded in `old_style` being empty:
+represent what used to be implicit in `old_style` being empty):
 
 ``` {.python}
 def style(node, rules, frame):
