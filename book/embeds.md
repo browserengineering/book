@@ -1291,6 +1291,7 @@ child frame:
 ``` {.python}
 class Frame:
     def click(self, x, y):
+        if not self.document: return
         # ...
         while elt:
             # ...

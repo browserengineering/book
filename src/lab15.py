@@ -1257,6 +1257,7 @@ class Frame:
         self.tab.set_needs_paint()
 
     def click(self, x, y):
+        if not self.document: return
         self.focus_element(None)
         y += self.scroll
         loc_rect = skia.Rect.MakeXYWH(x, y, 1, 1)
