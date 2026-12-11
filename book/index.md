@@ -109,7 +109,7 @@ Appendix
 3. [Glossary](glossary.md)
 4. [Bibliography](bibliography.md)
 5. [About the Authors](about.md)
-6. [Contributors](/thanks)
+6. [Contributors](/thanks.html)
 7. [List of courses taught from this book](classes.md)
 8. [One-page version](onepage.md)
 
