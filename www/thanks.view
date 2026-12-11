@@ -15,7 +15,7 @@
   <link rel="preload" crossorigin href="https://fonts.gstatic.com/s/crimsonpro/v24/q5uBsoa5M_tv7IihmnkabARekYNwDQ.woff2" as=font type="font/woff2">
 
   <link rel="stylesheet" href="/book.css" />
-  <link rel="alternate" type="application/rss+xml" href="$base$rss.xml" title="Web Browser Engineering">
+  <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="Web Browser Engineering">
   <link rel="shortcut icon" href="im/favicon.ico">
 
   <title>Contributors | Web Browser Engineering</title>
