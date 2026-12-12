@@ -99,7 +99,7 @@ wc:
 	@ printf " Words  Code  File\n"; awk -f infra/wc.awk book/*.md | sort -rn
 
 publish: book widgets
-	rsync -rtu --exclude=db.json --exclude=*.hash www/ server:/var/www/wbe/
+	rsync -rtu --exclude=db.json --exclude=*.hash --exclude=.DS_Store www/ server:/var/www/wbe/
 	ssh server chmod -Rf a+r /var/www/wbe/ || true
 
 restart:
