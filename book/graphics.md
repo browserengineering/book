@@ -163,7 +163,7 @@ class Browser:
             height=HEIGHT
         )
         self.canvas.pack()
-        self.window.geometry(f"{WIDTH}x{HEIGHT}")
+        self.window.geometry("{}x{}".format(WIDTH, HEIGHT))
 ```
 
 [^geometry]: The class also calls `geometry`, which sets the window's
