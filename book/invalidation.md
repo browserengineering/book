@@ -2132,10 +2132,11 @@ CSS_PROPERTIES = {
 ```
 
 When setting the `style` property from JavaScript, I'll invalidate all
-of the fields by calling a new `dirty_style` function:
+of the fields (if any) by calling a new `dirty_style` function:
 
 ``` {.python}
 def dirty_style(node):
+    if not node.style: return
     for property, value in node.style.items():
         value.mark()
 
