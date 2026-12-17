@@ -2043,11 +2043,13 @@ class Tab:
     def zoom_by(self, increment):
         # ...
         for id, frame in self.window_id_to_frame.items():
+            if not frame.document: continue
             frame.document.zoom.mark()
 
     def reset_zoom(self):
         # ...
         for id, frame in self.window_id_to_frame.items():
+            if not frame.document: continue
             frame.document.zoom.mark()
 ```
 
@@ -2130,10 +2132,11 @@ CSS_PROPERTIES = {
 ```
 
 When setting the `style` property from JavaScript, I'll invalidate all
-of the fields by calling a new `dirty_style` function:
+of the fields (if any) by calling a new `dirty_style` function:
 
 ``` {.python}
 def dirty_style(node):
+    if not node.style: return
     for property, value in node.style.items():
         value.mark()
 
@@ -2172,10 +2175,15 @@ def style(node, rules, frame):
 ```
 
 To match the existing code, I'll make `old_style` and `new_style` just
-map properties to values:
+map properties to value (and introduce a new `first_time` variable to
+represent what used to be implicit in `old_style` being empty):
 
 ``` {.python}
 def style(node, rules, frame):
+    if not node.style:
+        first_time = True
+    else:
+        first_time = False
     if needs_style:
         old_style = dict([
             (property, field.value)
@@ -2183,7 +2191,10 @@ def style(node, rules, frame):
         ])
         new_style = CSS_PROPERTIES.copy()
         # ...
+        if not first_time:
+            transitions = diff_styles(old_style, new_style)
 ```
+
 
 Then, when we resolve inheritance, we specifically have one field of
 our style depend on one field of the parent's style:

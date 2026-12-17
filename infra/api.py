@@ -103,14 +103,6 @@ class Data:
         else:
             abort(400, "Invalid JSON object")
 
-    def contributors(self):
-        return {
-            (entry['name'], entry.get('email'))
-            for entry in self.data
-            if 'name' in entry and 'status' in entry
-            if entry["status"] in ["saved", "archived"]
-        }
-
     def set_status(self, i, status):
         for obj in self.data:
             if obj["id"] == i:
@@ -165,85 +157,6 @@ def name_key(name):
     else:
         # Very low-effort attempt at "last name"
         return (parts[-1].casefold(), [n.casefold() for n in parts[:-1]])
-
-@bottle.get("/thanks")
-@bottle.view("thanks.view")
-def thanks():
-    author_names = {
-        "Pavel Panchekha",
-        "Chris Harrelson"
-    }
-
-    feedback_names = {name for name, email in DATA.contributors() if name}
-
-    # The list below comes from running
-    #
-    #   git log --format='%aN' | sort -u`
-    #
-    # And searching the Github issues and pull requests.
-    # List below current as of 14 Mar 2025.
-    gh_names = {
-        "Abram Himmer",
-        "Alex Saveau",
-        "Anthony Geoghegan",
-        "Ashton Wiersdorf",
-        "BO41",
-        "Bruno P. Kinoshita",
-        "bokken",
-        "Daniel Rosenwasser",
-        "Ian Briggs",
-        "James Wilcox",
-        "Jerry Kuch",
-        "Jesús Gollonet",
-        "Lars Hamann",
-        "metamas",
-        "Michal Čaplygin",
-        "Oliver Byford",
-        "Pauline",
-        "Pavel Kurochkin",
-        "Philip Grabenhorst",
-        "Pranav Shridhar",
-        "Ryuan Choi",
-        "Shinya Fujino",
-        "Shuhei Kagawa",
-        "Sujal Singh",
-        "Thomas Lovett",
-        "Xiaochen Zhou",
-        "YongWoo Jeon",
-    }
-
-    # These should be in order of sponsorship, oldest first.
-    # Do not add authors to this.
-    patreon_names = [
-        "Randy Naar",
-        "Min Lee",
-        "Zachary Tatlock",
-        "Jonas Treub",
-        "Alexandru Nedel",
-        "Adam Gutglick",
-        "Swav Rybak",
-        "Rishi Chopra",
-        "Yuanhang Xie",
-        "Shuhei Kagawa",
-        "Vitor Roriz",
-        "Maia X.",
-        "Parker Henderson",
-        "Tiago Pereira",
-        "Liza Daly",
-        "Sangyeob Han",
-        "YongWoo Jeon",
-        "Jess",
-        "Martin Minkov",
-        "Peter Rushforth",
-        "Gowtham K",
-        "Ryo Ogawa",
-        "JaviFML"
-    ]
-
-    contributor_names = sorted((feedback_names | gh_names) - author_names, key=name_key) + \
-        ["some now-deleted users"]
-
-    return {"patreon": patreon_names, "contribute": contributor_names,}
 
 def splitword(text):
     if not text: return []

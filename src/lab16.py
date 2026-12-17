@@ -948,7 +948,10 @@ def init_style(node):
 @wbetools.patch(style)
 def style(node, rules, frame):
     if not node.style:
+        first_time = True
         init_style(node)
+    else:
+        first_time = False
     needs_style = any([field.dirty for field in node.style.values()])
     if needs_style:
         old_style = dict([
@@ -984,7 +987,7 @@ def style(node, rules, frame):
             node_pct = float(new_style["font-size"][:-1]) / 100
             parent_px = float(parent_font_size[:-2])
             new_style["font-size"] = str(node_pct * parent_px) + "px"
-        if old_style:
+        if not first_time:
             transitions = diff_styles(old_style, new_style)
             for property, (old_value, new_value, num_frames) in \
                 transitions.items():
@@ -1001,6 +1004,7 @@ def style(node, rules, frame):
         style(child, rules, frame)
 
 def dirty_style(node):
+    if not node.style: return
     for property, value in node.style.items():
         value.mark()
 
@@ -1226,7 +1230,7 @@ class Frame:
         new_scroll = obj.y.get() - SCROLL_STEP
         self.scroll = self.clamp_scroll(new_scroll)
         self.scroll_changed_in_frame = True
-        self.set_needs_paint()
+        self.tab.set_needs_paint()
 
     def clamp_scroll(self, scroll):
         height = math.ceil(self.document.height.get() + 2*VSTEP)
@@ -1249,6 +1253,7 @@ class Frame:
         self.set_needs_render()
 
     def click(self, x, y):
+        if not self.document: return
         self.focus_element(None)
         y += self.scroll
         loc_rect = skia.Rect.MakeXYWH(x, y, 1, 1)
@@ -1283,21 +1288,23 @@ class Tab:
     def zoom_by(self, increment):
         if increment > 0:
             self.zoom *= 1.1
-            self.scroll *= 1.1
+            self.root_frame.scroll *= 1.1
         else:
             self.zoom *= 1 / 1.1
-            self.scroll *= 1 / 1.1
+            self.root_frame.scroll *= 1 / 1.1
         for id, frame in self.window_id_to_frame.items():
+            if not frame.document: continue
             frame.document.zoom.mark()
-        self.scroll_changed_in_tab = True
+        self.root_frame.scroll_changed_in_tab = True
         self.set_needs_render_all_frames()
 
     def reset_zoom(self):
-        self.scroll /= self.zoom
+        self.root_frame.scroll /= self.zoom
         self.zoom = 1
         for id, frame in self.window_id_to_frame.items():
+            if not frame.document: continue
             frame.document.zoom.mark()
-        self.scroll_changed_in_tab = True
+        self.root_frame.scroll_changed_in_tab = True
         self.set_needs_render_all_frames()
 
     def run_animation_frame(self, scroll):
