@@ -158,6 +158,7 @@ LIBRARY_METHODS = [
     "write",
 
     # tkinter
+    "geometry",
     "pack",
     "bind",
     "delete",
