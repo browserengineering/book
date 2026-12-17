@@ -137,6 +137,7 @@ class Browser:
             height=HEIGHT
         )
         self.canvas.pack()
+        self.window.geometry("{}x{}".format(WIDTH, HEIGHT))
 
         self.scroll = 0
         self.window.bind("<Down>", self.scrolldown)

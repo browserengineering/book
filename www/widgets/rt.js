@@ -202,6 +202,8 @@ class tkinter {
                 rt_constants.WINDOW = this;
             }
 
+            geometry(spec) {}
+
             bind(key, callback) {
                 let event_name, fn;
 
